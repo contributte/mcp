@@ -2,16 +2,16 @@
 
 namespace Contributte\Mcp\Registry;
 
-use Mcp\Capability\Registry\PromptReference;
-use Mcp\Capability\Registry\ResourceReference;
-use Mcp\Capability\Registry\ResourceTemplateReference;
-use Mcp\Capability\Registry\ToolReference;
-use Mcp\Capability\RegistryInterface;
 use Mcp\Schema\Page;
 use Mcp\Schema\Prompt;
 use Mcp\Schema\ResourceDefinition;
 use Mcp\Schema\ResourceTemplate;
 use Mcp\Schema\Tool;
+use Mcp\Server\Capability\Registry\PromptReference;
+use Mcp\Server\Capability\Registry\ResourceReference;
+use Mcp\Server\Capability\Registry\ResourceTemplateReference;
+use Mcp\Server\Capability\Registry\ToolReference;
+use Mcp\Server\Capability\RegistryInterface;
 
 final class TraceableRegistry implements RegistryInterface
 {
@@ -90,6 +90,11 @@ final class TraceableRegistry implements RegistryInterface
 	public function unregisterPrompt(string $name): void
 	{
 		$this->registry->unregisterPrompt($name);
+	}
+
+	public function publishesListChanges(): bool
+	{
+		return $this->registry->publishesListChanges();
 	}
 
 	public function hasTool(string $name): bool
