@@ -4,7 +4,7 @@ namespace Contributte\Mcp\DI\Helpers;
 
 use Contributte\Mcp\Exception\LogicalException;
 use Nette\DI\CompilerExtension;
-use Nette\DI\Definitions\Definition;
+use Nette\DI\Definition;
 use Nette\DI\Definitions\Reference;
 use Nette\DI\Definitions\Statement;
 

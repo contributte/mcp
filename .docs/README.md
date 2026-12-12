@@ -18,6 +18,7 @@ Integration of [Model Context Protocol (MCP)](https://modelcontextprotocol.io) f
 - [Usage](#usage)
   - [Basic usage](#basic-usage)
 - [Debugging](#debugging)
+- [Upgrading to mcp/sdk 0.10](#upgrading-to-mcpsdk-010)
 - [Examples](#examples)
 
 ## Installation
@@ -67,7 +68,7 @@ mcp:
         basePath: <string>              # Base path for discovery (default: %appDir%)
         scanDirs: <array<string>>       # Directories to scan relative to basePath (default: ['.'])
         excludeDirs: <array<string>>    # Directories to exclude (default: [])
-        cache: <service|null>           # PSR-16 cache service for discovery results
+        cache: <service|null>           # PSR-16 or PSR-6 cache service for discovery results
 
       # Session configuration
       session:
@@ -138,13 +139,13 @@ mcp:
         excludeDirs:
           - vendor
           - tests
-        cache: @cacheService    # Optional: PSR-16 cache for discovery results
+        cache: @cacheService    # Optional: PSR-16 or PSR-6 cache for discovery results
 ```
 
 The discovery mechanism scans PHP files in the specified directories and automatically registers classes with MCP attributes (`#[McpTool]`, `#[McpResource]`, `#[McpPrompt]`, `#[McpResourceTemplate]`).
 
 > [!TIP]
-> Use a PSR-16 cache service to improve performance in production environments, as discovery scanning can be expensive.
+> Use a PSR-16 or PSR-6 cache service to improve performance in production environments, as discovery scanning can be expensive.
 
 ### Session management
 
@@ -265,7 +266,7 @@ Tools are methods that can be called by MCP clients. Use the `#[McpTool]` attrib
 
 namespace App\Mcp;
 
-use Mcp\Capability\Attribute\McpTool;
+use Mcp\Server\Capability\Attribute\McpTool;
 
 final class CalculatorTool
 {
@@ -290,7 +291,7 @@ You can also use the attribute on a class with an `__invoke` method:
 
 namespace App\Mcp;
 
-use Mcp\Capability\Attribute\McpTool;
+use Mcp\Server\Capability\Attribute\McpTool;
 
 #[McpTool(name: 'weather', description: 'Get current weather for a location')]
 final class WeatherTool
@@ -312,7 +313,7 @@ Resources provide data that MCP clients can read. Use the `#[McpResource]` attri
 
 namespace App\Mcp;
 
-use Mcp\Capability\Attribute\McpResource;
+use Mcp\Server\Capability\Attribute\McpResource;
 
 final class ConfigResource
 {
@@ -339,7 +340,7 @@ Resource templates define URI patterns with placeholders. Use the `#[McpResource
 
 namespace App\Mcp;
 
-use Mcp\Capability\Attribute\McpResourceTemplate;
+use Mcp\Server\Capability\Attribute\McpResourceTemplate;
 
 final class UserResource
 {
@@ -361,7 +362,7 @@ Prompts are predefined templates that MCP clients can use. Use the `#[McpPrompt]
 
 namespace App\Mcp;
 
-use Mcp\Capability\Attribute\McpPrompt;
+use Mcp\Server\Capability\Attribute\McpPrompt;
 
 final class CodePrompts
 {
@@ -389,7 +390,7 @@ All discovered MCP classes support dependency injection through the Nette DI con
 namespace App\Mcp;
 
 use App\Model\UserRepository;
-use Mcp\Capability\Attribute\McpTool;
+use Mcp\Server\Capability\Attribute\McpTool;
 
 final class UserTool
 {
@@ -508,6 +509,16 @@ This will return a simple text response and allow you to inspect the Tracy debug
 
 ![](./assets/panel.png)
 
+## Upgrading to mcp/sdk 0.10
+
+This package requires `mcp/sdk` 0.10. Its [changelog](https://github.com/modelcontextprotocol/php-sdk/blob/main/CHANGELOG.md) lists all changes, these affect most applications:
+
+- The attributes moved to the `Mcp\Server\Capability\Attribute` namespace, e.g. `Mcp\Server\Capability\Attribute\McpTool`. The server class is `Mcp\Server\Server`.
+- The streamable HTTP transport rejects a request with a cross-origin `Origin` header with `403`, e.g. from a browser-based client like MCP Inspector. Only requests to `localhost` are allowed, as before.
+- Sessions are bound to the client that opened them. Sessions stored before the upgrade are rejected with `404`, so clients open a new one.
+- Nested objects in tool arguments arrive as `\stdClass` for parameters without a type or typed `mixed` or `object`, `array` parameters still receive arrays. An argument that does not fit its parameter type is answered with error `-32602`.
+- A custom transport implements the changed `Mcp\Server\Transport\TransportInterface`, its listeners take the `?string $principal` argument.
+
 ## Examples
 
 ### Example 1: Basic MCP Server
@@ -533,7 +544,7 @@ mcp:
 // src/Mcp/CalculatorTool.php
 namespace App\Mcp;
 
-use Mcp\Capability\Attribute\McpTool;
+use Mcp\Server\Capability\Attribute\McpTool;
 
 final class CalculatorTool
 {
