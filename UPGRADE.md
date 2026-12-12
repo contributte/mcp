@@ -19,3 +19,7 @@ This package requires `mcp/sdk` 0.10. Its [changelog](https://github.com/modelco
 - Sessions are bound to the client that opened them. Sessions stored before the upgrade are rejected with `404`, so clients open a new one.
 - Nested objects in tool arguments arrive as `\stdClass` for parameters without a type or typed `mixed` or `object`, `array` parameters still receive arrays. An argument that does not fit its parameter type is answered with error `-32602`.
 - A custom transport implements the changed `Mcp\Server\Transport\TransportInterface`, its listeners take the `?string $principal` argument.
+
+### Breaking changes in this package
+
+- `discovery › scanDirs` replaces the default `['.']` now (previously it was merged with it, so the whole `basePath` was always scanned). List all directories you want to scan.
