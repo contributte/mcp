@@ -172,6 +172,11 @@ final class TraceableRegistry implements RegistryInterface
 		return $this->trace(__FUNCTION__, [$name], fn () => $this->registry->getPrompt($name));
 	}
 
+	public function publishesListChanges(): bool
+	{
+		return $this->registry->publishesListChanges();
+	}
+
 	/**
 	 * @template T
 	 * @param array<mixed> $args
