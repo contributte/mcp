@@ -62,10 +62,11 @@ Toolkit::test(function (): void {
 							discovery:
 								enabled: true
 								basePath: %testsDir%
-								scanDirs:
+								scanDirs!:
 									- Mocks/Mcp
-								excludeDirs:
+								excludeDirs!:
 									- vendor
+									- tmp
 			NEON
 			));
 			$compiler->addConfig([
