@@ -13,8 +13,8 @@ use Contributte\Mcp\Registry\TraceableRegistry;
 use Contributte\Mcp\Server\ServerFactory;
 use Contributte\Mcp\Tracy\McpPanel;
 use GuzzleHttp\Psr7\HttpFactory;
-use Mcp\Capability\Registry;
 use Mcp\Server\Builder;
+use Mcp\Server\Capability\Registry;
 use Mcp\Server\Session\FileSessionStore;
 use Mcp\Server\Session\InMemorySessionStore;
 use Mcp\Server\Session\Psr16SessionStore;
@@ -58,7 +58,7 @@ class McpExtension extends CompilerExtension
 					'discovery' => Expect::structure([
 						'enabled' => Expect::bool(true),
 						'basePath' => Expect::string()->default($parameters['appDir'] ?? getcwd()),
-						'scanDirs' => Expect::arrayOf(Expect::string())->default(['.']),
+						'scanDirs' => Expect::arrayOf(Expect::string())->default(['.'])->mergeDefaults(false),
 						'excludeDirs' => Expect::arrayOf(Expect::string())->default([]),
 						'cache' => Expect::anyOf($expectService, null)->default(null),
 					])->required(),

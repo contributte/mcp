@@ -67,7 +67,7 @@ mcp:
         basePath: <string>              # Base path for discovery (default: %appDir%)
         scanDirs: <array<string>>       # Directories to scan relative to basePath (default: ['.'])
         excludeDirs: <array<string>>    # Directories to exclude (default: [])
-        cache: <service|null>           # PSR-16 cache service for discovery results
+        cache: <service|null>           # PSR-16 or PSR-6 cache service for discovery results
 
       # Session configuration
       session:
@@ -138,13 +138,13 @@ mcp:
         excludeDirs:
           - vendor
           - tests
-        cache: @cacheService    # Optional: PSR-16 cache for discovery results
+        cache: @cacheService    # Optional: PSR-16 or PSR-6 cache for discovery results
 ```
 
 The discovery mechanism scans PHP files in the specified directories and automatically registers classes with MCP attributes (`#[McpTool]`, `#[McpResource]`, `#[McpPrompt]`, `#[McpResourceTemplate]`).
 
 > [!TIP]
-> Use a PSR-16 cache service to improve performance in production environments, as discovery scanning can be expensive.
+> Use a PSR-16 or PSR-6 cache service to improve performance in production environments, as discovery scanning can be expensive.
 
 ### Session management
 
@@ -265,7 +265,7 @@ Tools are methods that can be called by MCP clients. Use the `#[McpTool]` attrib
 
 namespace App\Mcp;
 
-use Mcp\Capability\Attribute\McpTool;
+use Mcp\Server\Capability\Attribute\McpTool;
 
 final class CalculatorTool
 {
@@ -290,7 +290,7 @@ You can also use the attribute on a class with an `__invoke` method:
 
 namespace App\Mcp;
 
-use Mcp\Capability\Attribute\McpTool;
+use Mcp\Server\Capability\Attribute\McpTool;
 
 #[McpTool(name: 'weather', description: 'Get current weather for a location')]
 final class WeatherTool
@@ -312,7 +312,7 @@ Resources provide data that MCP clients can read. Use the `#[McpResource]` attri
 
 namespace App\Mcp;
 
-use Mcp\Capability\Attribute\McpResource;
+use Mcp\Server\Capability\Attribute\McpResource;
 
 final class ConfigResource
 {
@@ -339,7 +339,7 @@ Resource templates define URI patterns with placeholders. Use the `#[McpResource
 
 namespace App\Mcp;
 
-use Mcp\Capability\Attribute\McpResourceTemplate;
+use Mcp\Server\Capability\Attribute\McpResourceTemplate;
 
 final class UserResource
 {
@@ -361,7 +361,7 @@ Prompts are predefined templates that MCP clients can use. Use the `#[McpPrompt]
 
 namespace App\Mcp;
 
-use Mcp\Capability\Attribute\McpPrompt;
+use Mcp\Server\Capability\Attribute\McpPrompt;
 
 final class CodePrompts
 {
@@ -389,7 +389,7 @@ All discovered MCP classes support dependency injection through the Nette DI con
 namespace App\Mcp;
 
 use App\Model\UserRepository;
-use Mcp\Capability\Attribute\McpTool;
+use Mcp\Server\Capability\Attribute\McpTool;
 
 final class UserTool
 {
@@ -533,7 +533,7 @@ mcp:
 // src/Mcp/CalculatorTool.php
 namespace App\Mcp;
 
-use Mcp\Capability\Attribute\McpTool;
+use Mcp\Server\Capability\Attribute\McpTool;
 
 final class CalculatorTool
 {

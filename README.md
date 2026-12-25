@@ -29,11 +29,13 @@ composer require contributte/mcp
 
 For details on how to use this package, check out our [documentation](.docs).
 
+Upgrading from an older version? See the [upgrade guide](UPGRADE.md).
+
 ## Versions
 
 | State       | Version | Branch   | mcp/sdk    | Nette  | PHP     |
 |-------------|---------|----------|------------|--------|---------|
-| dev         | `^0.3`  | `master` | `^0.8`     | `3.2+` | `>=8.4` |
+| dev         | `^0.3`  | `master` | `^0.10`    | `3.2+` | `>=8.4` |
 | stable      | `^0.2`  | `master` | `dev-main` | `3.2+` | `>=8.4` |
 
 ## Development
