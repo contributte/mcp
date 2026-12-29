@@ -10,6 +10,7 @@ use Contributte\Tester\Utils\ContainerBuilder;
 use Contributte\Tester\Utils\Neonkit;
 use Mcp\Server\Configuration;
 use Nette\DI\Compiler;
+use Nette\Schema\Processor;
 use Tester\Assert;
 use Tests\Toolkit\ServerInspector;
 
@@ -140,4 +141,18 @@ Toolkit::test(function (): void {
 	$config = ServerInspector::getConfiguration($server);
 	Assert::type(Configuration::class, $config);
 	Assert::same('Test Server', $config->serverInfo->name);
+});
+
+// Test configured scanDirs replace the default scanDirs instead of being merged with them
+Toolkit::test(function (): void {
+	$extension = new McpExtension();
+	$extension->setCompiler(new Compiler(), 'mcp');
+
+	$process = static fn (array $discovery): object => (new Processor())->process(
+		$extension->getConfigSchema(),
+		['servers' => ['default' => ['discovery' => $discovery]]],
+	)->servers['default']->discovery;
+
+	Assert::same(['.'], $process([])->scanDirs);
+	Assert::same(['Mocks/Mcp'], $process(['scanDirs' => ['Mocks/Mcp']])->scanDirs);
 });

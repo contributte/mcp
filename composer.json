@@ -21,7 +21,7 @@
   "require": {
     "php": ">=8.4",
     "guzzlehttp/guzzle": "^7.10.0",
-    "mcp/sdk": "^0.9.0",
+    "mcp/sdk": "^0.10.0",
     "nette/di": "^3.2.5",
     "psr/cache": "^3.0.0",
     "psr/container": "^2.0.2",
@@ -37,6 +37,7 @@
     "nette/application": "^3.2.8",
     "nette/http": "^3.3.3",
     "symfony/console": "^7.4.1 || ^8.0.1",
+    "symfony/uid": "^7.4 || ^8.0",
     "tracy/tracy": "^2.11.0"
   },
   "suggest": {
