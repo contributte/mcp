@@ -37,6 +37,7 @@
     "nette/application": "^3.2.8",
     "nette/http": "^3.3.3",
     "symfony/console": "^7.4.1 || ^8.0.1",
+    "symfony/uid": "^7.4 || ^8.0",
     "tracy/tracy": "^2.11.0"
   },
   "suggest": {
